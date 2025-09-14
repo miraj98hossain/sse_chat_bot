@@ -2,11 +2,11 @@ package com.example.sse_chat_bot.service;
 
 import com.example.sse_chat_bot.dto.request.MessageReqDto;
 import com.example.sse_chat_bot.dto.response.MessageResDto;
-import com.example.sse_chat_bot.entity.Message;
+import com.example.sse_chat_bot.entity.primary.Message;
 import com.example.sse_chat_bot.mapper.MessageMapper;
 import com.example.sse_chat_bot.mapper.SenderTypeMapper;
-import com.example.sse_chat_bot.repository.ConversationRepo;
-import com.example.sse_chat_bot.repository.MessageRepo;
+import com.example.sse_chat_bot.repository.primary.ConversationRepo;
+import com.example.sse_chat_bot.repository.primary.MessageRepo;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -24,7 +24,7 @@ public class MessageService {
     @Autowired
     private MessageMapper messageMapper;
 
-    @Transactional
+    @Transactional("primaryTransactionManager")
     public MessageResDto createMessage(MessageReqDto message) {
         var conversation = conversationRepo.findById(message.getConversationId())
                 .orElseThrow(
@@ -37,7 +37,7 @@ public class MessageService {
         return messageMapper.messageToMessageResDto(messageRepo.save(newMessage));
     }
 
-    @Transactional
+    @Transactional("primaryTransactionManager")
     public List<MessageResDto> getMessages(Long conversationId) {
         var conversation = conversationRepo.findById(conversationId).orElseThrow(
                 () -> new EntityNotFoundException("Conversation with id: " + conversationId)

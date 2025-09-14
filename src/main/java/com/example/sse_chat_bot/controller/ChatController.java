@@ -2,24 +2,20 @@ package com.example.sse_chat_bot.controller;
 
 import com.example.sse_chat_bot.dto.request.MessageReqDto;
 import com.example.sse_chat_bot.dto.response.MessageResDto;
-import com.example.sse_chat_bot.entity.AppUserDetails;
+import com.example.sse_chat_bot.entity.primary.AppUserDetails;
 import com.example.sse_chat_bot.mapper.SenderTypeMapper;
 import com.example.sse_chat_bot.service.ConversationService;
 import com.example.sse_chat_bot.service.DeepSeekService;
 import com.example.sse_chat_bot.service.MessageService;
 import com.example.sse_chat_bot.utils.LoginCache;
 import com.example.sse_chat_bot.utils.SenderType;
-import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import reactor.core.publisher.Flux;
 
-import java.io.IOException;
 import java.time.OffsetDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 

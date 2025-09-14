@@ -1,9 +1,9 @@
 package com.example.sse_chat_bot.mapper;
 
 import com.example.sse_chat_bot.dto.response.ConversationResDto;
-import com.example.sse_chat_bot.entity.Conversation;
-import com.example.sse_chat_bot.entity.User;
-import com.example.sse_chat_bot.repository.UserRepo;
+import com.example.sse_chat_bot.entity.primary.Conversation;
+import com.example.sse_chat_bot.entity.primary.User;
+import com.example.sse_chat_bot.repository.primary.UserRepo;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.springframework.beans.factory.annotation.Autowired;

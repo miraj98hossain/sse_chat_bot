@@ -1,8 +1,8 @@
 package com.example.sse_chat_bot.service;
 
-import com.example.sse_chat_bot.entity.AppUserDetails;
-import com.example.sse_chat_bot.entity.User;
-import com.example.sse_chat_bot.repository.UserRepo;
+import com.example.sse_chat_bot.entity.primary.AppUserDetails;
+import com.example.sse_chat_bot.entity.primary.User;
+import com.example.sse_chat_bot.repository.primary.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

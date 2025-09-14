@@ -1,4 +1,4 @@
-package com.example.sse_chat_bot.entity;
+package com.example.sse_chat_bot.entity.primary;
 
 import com.example.sse_chat_bot.utils.SenderType;
 import jakarta.persistence.*;
@@ -26,7 +26,7 @@ public class Message {
     @Column(nullable = false,columnDefinition = "varchar(100000)")
     private String content;
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "varchar(10)")
+    @Column(name="sender_type",nullable = false, columnDefinition = "varchar(10)")
     private SenderType senderType;
     @ManyToOne
     @JoinColumn(name = "conversation_id", nullable = false)

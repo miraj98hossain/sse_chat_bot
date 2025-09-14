@@ -1,4 +1,4 @@
-package com.example.sse_chat_bot.entity;
+package com.example.sse_chat_bot.entity.primary;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;

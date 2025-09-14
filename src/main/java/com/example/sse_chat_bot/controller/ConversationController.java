@@ -1,7 +1,7 @@
 package com.example.sse_chat_bot.controller;
 
 import com.example.sse_chat_bot.dto.response.ConversationResDto;
-import com.example.sse_chat_bot.entity.AppUserDetails;
+import com.example.sse_chat_bot.entity.primary.AppUserDetails;
 import com.example.sse_chat_bot.service.ConversationService;
 import com.example.sse_chat_bot.utils.LoginCache;
 import jakarta.persistence.EntityNotFoundException;

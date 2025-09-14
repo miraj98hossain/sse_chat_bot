@@ -1,9 +1,9 @@
 package com.example.sse_chat_bot.mapper;
 
 import com.example.sse_chat_bot.dto.response.MessageResDto;
-import com.example.sse_chat_bot.entity.Conversation;
-import com.example.sse_chat_bot.entity.Message;
-import com.example.sse_chat_bot.repository.ConversationRepo;
+import com.example.sse_chat_bot.entity.primary.Conversation;
+import com.example.sse_chat_bot.entity.primary.Message;
+import com.example.sse_chat_bot.repository.primary.ConversationRepo;
 import com.example.sse_chat_bot.utils.SenderType;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

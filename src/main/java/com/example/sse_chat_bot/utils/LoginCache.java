@@ -1,6 +1,6 @@
 package com.example.sse_chat_bot.utils;
 
-import com.example.sse_chat_bot.entity.AppUserDetails;
+import com.example.sse_chat_bot.entity.primary.AppUserDetails;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 

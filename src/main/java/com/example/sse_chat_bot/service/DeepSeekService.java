@@ -1,7 +1,6 @@
 package com.example.sse_chat_bot.service;
 
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
@@ -31,7 +30,8 @@ public class DeepSeekService {
     public Flux<String> getAIResponse(String message) {
         try {
 
-            return chatClient.prompt(message)
+            return chatClient
+                    .prompt(message)
                     .stream()
                     .content();
         } catch (Exception e) {

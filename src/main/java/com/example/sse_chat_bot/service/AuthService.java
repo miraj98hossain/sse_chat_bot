@@ -3,15 +3,16 @@ package com.example.sse_chat_bot.service;
 import com.example.sse_chat_bot.dto.request.LoginReqDto;
 import com.example.sse_chat_bot.dto.request.UserReqDto;
 import com.example.sse_chat_bot.dto.response.UserResDto;
-import com.example.sse_chat_bot.entity.User;
+import com.example.sse_chat_bot.entity.primary.User;
 import com.example.sse_chat_bot.mapper.UserMapper;
-import com.example.sse_chat_bot.repository.UserRepo;
+import com.example.sse_chat_bot.repository.primary.UserRepo;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class AuthService {
@@ -22,7 +23,7 @@ public class AuthService {
     private UserMapper userMapper;
     @Autowired
     private AuthenticationManager authManager;
-
+    @Transactional("primaryTransactionManager")
     public void register(UserReqDto userReqDto) {
         User newUser = new User();
         newUser.setFirstName(userReqDto.getFirstName());

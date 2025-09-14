@@ -1,10 +1,10 @@
 package com.example.sse_chat_bot.service;
 
 import com.example.sse_chat_bot.dto.response.ConversationResDto;
-import com.example.sse_chat_bot.entity.Conversation;
+import com.example.sse_chat_bot.entity.primary.Conversation;
 import com.example.sse_chat_bot.mapper.ConversationMapper;
-import com.example.sse_chat_bot.repository.ConversationRepo;
-import com.example.sse_chat_bot.repository.UserRepo;
+import com.example.sse_chat_bot.repository.primary.ConversationRepo;
+import com.example.sse_chat_bot.repository.primary.UserRepo;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -22,7 +22,7 @@ public class ConversationService {
     @Autowired
     ConversationMapper conversationMapper;
 
-    @Transactional
+    @Transactional("primaryTransactionManager")
     public ConversationResDto createConversation(Long loggedUser) {
         var user = userRepo.findById(loggedUser).orElseThrow(
                 () -> new EntityNotFoundException("User not found with id: " + loggedUser)
@@ -34,7 +34,7 @@ public class ConversationService {
         return conversationMapper.conversationToConversationResDto(conversationRepo.save(conversation));
     }
 
-    @Transactional
+    @Transactional("primaryTransactionManager")
     public List<ConversationResDto> getConversations(Long loggedUser) {
         var user = userRepo.findById(loggedUser).orElseThrow(
                 () -> new EntityNotFoundException("User not found with id: " + loggedUser)

@@ -1,7 +1,7 @@
 package com.example.sse_chat_bot.mapper;
 
 import com.example.sse_chat_bot.dto.response.UserResDto;
-import com.example.sse_chat_bot.entity.User;
+import com.example.sse_chat_bot.entity.primary.User;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
